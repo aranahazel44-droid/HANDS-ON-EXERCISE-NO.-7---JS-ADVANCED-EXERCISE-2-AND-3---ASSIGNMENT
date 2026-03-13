@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Javascript Web Output #2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        .form-table td {
+            padding: 5px 0;
+        }
+        .form-table td:first-child {
+            width: 120px;
+        }
+        input[type="text"], input[type="number"] {
+            padding: 4px;
+            width: 200px;
+            border: 1px solid #0055cc;
+        }
+        .btn-group {
+            margin-top: 10px;
+            margin-bottom: 20px;
+            margin-left: 120px;
+        }
+        button {
+            padding: 4px 10px;
+            cursor: pointer;
+        }
+        fieldset {
+            border: 1px solid #999;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        legend {
+            padding: 0 5px;
+        }
+        .records-table {
+            width: 100%;
+            max-width: 600px;
+            border-collapse: collapse;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .records-table th, .records-table td {
+            border: 1px solid #666;
+            padding: 8px;
+        }
+        .records-table th {
+            background-color: #f4f4f4;
+        }
+        .bottom-controls {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Javascript Web Output #2</h1>
+
+    <table class="form-table">
+        <tr>
+            <td>First Name:</td>
+            <td><input type="text" id="fName"></td>
+        </tr>
+        <tr>
+            <td>Middle Name:</td>
+            <td><input type="text" id="mName"></td>
+        </tr>
+        <tr>
+            <td>Last Name:</td>
+            <td><input type="text" id="lName"></td>
+        </tr>
+        <tr>
+            <td>Age:</td>
+            <td><input type="number" id="age"></td>
+        </tr>
+    </table>
+
+    <div class="btn-group">
+        <button onclick="insertRecord()" id="insertBtn">Insert</button>
+        <button onclick="clearForm()">Clear</button>
+    </div>
+
+    <fieldset>
+        <legend>Records</legend>
+        <table class="records-table">
+            <thead>
+                <tr>
+                    <th>First Name</th>
+                    <th>Middle Name</th>
+                    <th>Last Name</th>
+                    <th>Age</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                </tbody>
+        </table>
+    </fieldset>
+
+    <div class="bottom-controls">
+        <button onclick="clearRecords()">Clear Records</button>
+        <span>Sort by:</span>
+        <select id="sortCol" onchange="sortRecords()">
+            <option value="">Please select</option>
+            <option value="firstName">First Name</option>
+            <option value="middleName">Middle Name</option>
+            <option value="lastName">Last Name</option>
+            <option value="age">Age</option>
+        </select>
+        <select id="sortOrder" onchange="sortRecords()">
+            <option value="">Please select</option>
+            <option value="asc">Ascending</option>
+            <option value="desc">Descending</option>
+        </select>
+        <button onclick="saveToLocalStorage()">Save to Local Storage</button>
+    </div>
+
+    <script src="js_web-2.js"></script>
+
+</body>
+</html>
